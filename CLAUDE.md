@@ -39,6 +39,9 @@ ju ako samostatný návrh do `docs/zmeny_v_aplikaciach.md` – urobí sa v repoz
   používateľa 2026.11.26; `pocitace.py`) a od 2026.11.27-1 aj zdieľaný zoznam strojov `L:\_Nastroje\Nastavenia\stroje.json`
   (**výhradne** z okna Súbor → Stroje…, len plný režim, atómovo so zálohou `.bak`; `stroje_editor.py`, `ui/stroje_okno.py`,
   formát a čítanie v balíku `nc_parsery.stroje`, plán `NC parsery\docs\plan_krok5.md`).
+  **Mimo launchera** zapisuje do `L:\_Nastroje\Stroje\<id>\` (`stroj.json` + STL, definícia stroja pre simuláciu) **NC Editor** –
+  len z okna Machine Builder (Uložiť / Uložiť ako…, atómovo so zálohou `.bak`, zápis do priečinka, ktorý vybral používateľ;
+  od 2026.12.03-13); launcher tieto súbory nečíta ani nemení, pripojenie strojov je v Nastaveniach NC Editora.
 - Lokálne: `%LOCALAPPDATA%\NC_Nastroje\` (kópie aplikácií, cache, logy), `%APPDATA%\NC_Nastroje\nastavenia.json`.
 - Pri vývoji a testoch **vždy falošný koreň** (`test_data\L\`, `test_data\R\`) nastaviteľný v nastaveniach – nikdy nesiahaj na skutočné L:/R:.
 
