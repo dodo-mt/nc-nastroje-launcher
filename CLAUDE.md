@@ -43,7 +43,8 @@ ju ako samostatný návrh do `docs/zmeny_v_aplikaciach.md` – urobí sa v repoz
   len z okna Machine Builder (Uložiť / Uložiť ako…, atómovo so zálohou `.bak`, zápis do priečinka, ktorý vybral používateľ;
   od 2026.12.03-13); launcher tieto súbory nečíta ani nemení, pripojenie strojov je v Nastaveniach NC Editora. NC Editor zapisuje aj knižnicu nástrojov
   `L:\_Nastroje\Nastroje\kniznica_nastrojov.json` (nástroje, držiaky a NC nástroje pre simuláciu, import z XML hyperMILL; atómovo so zálohou `.bak`,
-  od 2026.12.03-34, povolil používateľ); launcher ju nečíta.
+  od 2026.12.03-34, povolil používateľ); launcher ju nečíta. Od 2026.12.12-16 môžu byť knižnice aj jednotlivé súbory
+  `*.ncknz` (+ `.bak`, zámok `*.ncknz.zamok` počas úpravy) v priečinku, ktorý vyberie používateľ (predvolene `L:\_Nastroje\Nastroje`).
 - Lokálne: `%LOCALAPPDATA%\NC_Nastroje\` (kópie aplikácií, cache, logy), `%APPDATA%\NC_Nastroje\nastavenia.json`.
 - Pri vývoji a testoch **vždy falošný koreň** (`test_data\L\`, `test_data\R\`) nastaviteľný v nastaveniach – nikdy nesiahaj na skutočné L:/R:.
 
