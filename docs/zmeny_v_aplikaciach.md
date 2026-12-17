@@ -81,3 +81,30 @@ Rovnako sa dá neskôr dopísať `--cesta <priečinok>` a `prijima: ["priecinok"
 Dlaždica TNC Sync má zatiaľ `prijima: []` (nič sa na ňu nepustí), lebo `tnc_sync.py` neprijíma argumenty s cestami (argparse
 by skončil chybou). Keď sa to doplní – nepovinný `cesty` (nargs="*") a otvorenie Prehľadu lokálnych programov danej zákazky –
 stačí v `apps.json` vrátiť `"prijima": ["priecinok"]` a `"argumenty": "{cesty}"`.
+
+## Postprocesor Edgecamu: skutočný polotovar v hlavičke programu (návrh, 2026-12-17)
+
+**Problém.** Generátor CNC výkresov (Edgecam) dával do bunky Polotovar X Y Z (H5:J5) rozmery z `BLK FORM 0.1 / 0.2`.
+V programoch z Edgecamu je to len predvolená hodnota (typicky 200×200×50), nie skutočný polotovar, a kolegovia ho vo
+výkrese nechcú. Od verzie 1.63 generátor polotovar z programu **nevypĺňa** (bunky ostanú prázdne, dajú sa dopísať v náhľade).
+
+**Prečo sa nedá vypočítať z dráhy.** Z pohybov nástroja vyjde len obrobený rozsah, nie rozmer upnutého materiálu (z tyče 100 mm
+sa obrobí napr. 60 mm). Takýto údaj by bol nesprávny iným spôsobom, preto sa nepoužíva.
+
+**Návrh (zmena v postprocesore Edgecamu, nie v našom kóde).** Edgecam skutočný polotovar pozná. Postprocesor by ho zapísal
+do hlavičky programu ako ďalšiu poznámku, v rovnakom tvare ako ostatné údaje (`;  (KLÚČ: hodnota)`):
+
+```
+ 5 ;  (PROGRAN ZHOTOVENY: 11/09/26 08:28:23)
+ 6 ;  (CAS OBRABANIA: 51.090     min.)
+ 7 ;  (POLOTOVAR: 120 x 80 x 45)
+ 8 ;  (STROJ: DMC 80-160 - H530)
+```
+
+- Rozmery X Y Z v mm, oddelené „x“, desatinná bodka (`137.5`), bez jednotky. Ak sa polotovar nedá určiť, riadok sa nezapíše.
+- Poradie riadku v hlavičke nie je dôležité (parser hľadá podľa kľúča), názov kľúča `POLOTOVAR` bez diakritiky ako ostatné.
+- `BLK FORM` ostáva v programe, ako je (stroj ho potrebuje pre grafiku); mení sa len nový komentár.
+
+**Čo treba potom urobiť u nás (malá zmena).** Do `cnc_h_parser.py` (`_HEADER_KEYS`) pridať kľúč `POLOTOVAR` a výsledok zapísať do
+`stock_x/y/z`; v `cnc_vykres_generator.py` ich ukázať len vtedy, keď sú z tohto riadku (nie z `BLK FORM`). Pridať test.
+Kým postprocesor riadok nezapisuje, nič sa nemení – bunky ostávajú prázdne.
