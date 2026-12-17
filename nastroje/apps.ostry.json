@@ -60,6 +60,7 @@
       "farba": "#4A962D",
       "prijima": [
         ".h",
+        ".mpf",
         "priecinok"
       ],
       "argumenty": "{cesty}",
