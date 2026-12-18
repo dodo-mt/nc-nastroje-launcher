@@ -71,7 +71,7 @@ Jediný zdroj pravdy, číta ho každý počítač (príklad záznamu: `docs/spe
 - `prijima`: prípony (s bodkou, malými písmenami), `priecinok`, alebo `*`; prázdne = nič neprijíma. `argumenty`: šablóna, `{cesty}` = cesty v úvodzovkách.
 - `len_plny_rezim: true` → v režime Na prezeranie sa dlaždica nezobrazí (Triedič NC). Ďalej `jedna_instancia`, `spustit_pri_starte`, `stav`, `co_je_nove`.
 - Neznáme kľúče ignoruj, chybný záznam preskoč a zaloguj – launcher nesmie spadnúť kvôli jednej zlej aplikácii.
-- Predvolené `prijima`: Nástrojový list `.pof` + priečinok · NC Editor `.h .i .mpf .spf .nc` · Programový list `.png .jpg .xlsx` + priečinok ·
+- Predvolené `prijima`: Nástrojový list `.pof` `.ppf` (Edgecam) + priečinok · NC Editor `.h .i .mpf .spf .nc` · Programový list `.png .jpg .xlsx` + priečinok ·
   Triedič `.h .mpf` · TNC Sync priečinok · Lupa priečinok + `*`.
 
 ## Distribúcia a aktualizácie

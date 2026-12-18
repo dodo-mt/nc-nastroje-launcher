@@ -37,6 +37,7 @@
       "farba": "#0B7A55",
       "prijima": [
         ".pof",
+        ".ppf",
         "priecinok"
       ],
       "argumenty": "{cesty}",
